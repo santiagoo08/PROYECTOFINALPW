@@ -1,0 +1,31 @@
+@import url('./catalogo.css');
+
+.info-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  gap: 40px;
+}
+
+.img-container img {
+  width: 400px;
+  border-radius: 10px;
+}
+
+.details {
+  max-width: 400px;
+}
+
+.details h1 {
+  color: #b30000;
+}
+
+.details ul {
+  list-style: none;
+  padding: 0;
+}
+
+.details li {
+  margin-bottom: 8px;
+}

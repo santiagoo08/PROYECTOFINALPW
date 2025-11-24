@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" th:href="@{/css/admin-menu.css}">
+</head>
+<body>
+
+    <h1>Panel de Administración</h1>
+    <p>Seleccione una opción:</p>
+
+    <ul>
+        <li>
+            <a th:href="@{/admin/usuarios}">Gestionar Usuarios</a>
+        </li>
+        <li>
+            <a th:href="@{/admin/motos}">Gestionar Motos</a>
+        </li>
+    </ul>
+
+</body>
+</html>

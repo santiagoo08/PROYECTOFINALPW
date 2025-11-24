@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios</title>
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+</head>
+<body>
+
+<h1 class="titulo">Gestión de Usuarios</h1>
+<div th:if="${param.updated}" class="alert alert-danger">Usuario actualizado correctamente</div>
+
+
+<div th:if="${param.deleted}" class="alert alert-danger">Usuario eliminado correctamente</div>
+
+<div th:if="${param.created}" class="alert alert-danger">Usuario creado correctamente</div>
+
+
+<a class="btn crear" th:href="@{/admin/usuarios/nuevo}">Crear Usuario</a>
+<a class="btn crear" th:href="@{/admin/menu}"> Volver al menu</a>
+<a class="btn crear" th:href="@{/motos/catalogo}"> Volver al catalogo</a>
+
+<table class="tabla">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.userId}"></td>
+            <td th:text="${u.userName}"></td>
+            <td>
+                <span th:text="${u.roles.iterator().next().rolName}"></span>
+            </td>
+            <td>
+              <a  class="btn eliminar" th:href="@{/admin/usuarios/editar/{id}(id=${u.userId})}">Editar</a>
+               <a class="btn eliminar"
+   th:href="@{'/admin/usuarios/eliminar/' + ${u.userId}}"
+   onclick="return confirm('¿Estás seguro de eliminar este usuario?');">
+   Eliminar
+</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

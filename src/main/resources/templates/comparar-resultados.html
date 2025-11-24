@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comparación de Motos</title>
+    <link rel="stylesheet" th:href="@{/css/comparacionmotos.css}">
+</head>
+
+<body>
+
+<h1 class="titulo">Comparación entre Motos</h1>
+
+<div class="contenedor-comparacion">
+
+    <!-- Moto 1 -->
+    <div class="moto-box">
+        <h2 th:text="${moto1.nombre}"></h2>
+
+        <img th:src="${moto1.imagen_url}" alt="Moto 1">
+
+        <ul>
+            <li><strong>Nombre:</strong> <span th:text="${moto1.nombre}"></span></li>
+            <li><strong>Motor:</strong> <span th:text="${moto1.motor}"></span></li>
+            <li><strong>Potencia:</strong> <span th:text="${moto1.potencia}"></span></li>
+            <li><strong>Frenos:</strong> <span th:text="${moto1.frenos}"></span></li>
+            <li><strong>Precio:</strong> <span th:text="'$' + ${#numbers.formatDecimal(moto1.precio, 0, 'COMMA', 2, 'POINT')}"></span></li>
+        </ul>
+    </div>
+
+    <!-- Moto 2 -->
+    <div class="moto-box">
+        <h2 th:text="${moto2.nombre}"></h2>
+
+        <img th:src="${moto2.imagen_url}" alt="Moto 2">
+
+        <ul>
+            <li><strong>Nombre:</strong> <span th:text="${moto2.nombre}"></span></li>
+            <li><strong>Motor:</strong> <span th:text="${moto2.motor}"></span> cc</li>
+            <li><strong>Potencia:</strong> <span th:text="${moto2.potencia}"></span></li>
+            <li><strong>Frenos:</strong> <span th:text="${moto2.frenos}"></span></li>
+            <li><strong>Precio:</strong> <span th:text="'$' + ${#numbers.formatDecimal(moto2.precio, 0, 'COMMA', 2, 'POINT')}"></span> </li>
+        </ul>
+    </div>
+
+</div>
+
+<a class="volver" th:href="@{/motos/catalogo}">Volver al catálogo</a>
+
+</body>
+</html>

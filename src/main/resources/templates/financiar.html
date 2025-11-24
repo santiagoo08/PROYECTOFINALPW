@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Simulador de Financiamiento</title>
+<link rel="stylesheet" th:href="@{/css/financiar.css}">
+</head>
+
+<body>
+
+	<h1 class="titulo">Simulador de Financiamiento</h1>
+
+	<div class="contenedor">
+
+		<form action="/financiar/calcular" method="post">
+		
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+
+			<!-- Seleccionar Moto -->
+			<label>Moto</label> <select name="motoId" required>
+				<option value="" disabled selected>Seleccione una moto</option>
+				<option th:each="m : ${motos}" th:value="${m.id}"
+					th:text="${m.nombre}"></option>
+			</select>
+
+			<!-- Seleccionar Banco -->
+			<label>Banco</label> <select name="bancoId" required>
+				<option value="" disabled selected>Seleccione un banco</option>
+				<option th:each="b : ${bancos}" th:value="${b.id}"
+					th:text="${b.nombre + ' - Tasa: ' + b.tasa + '%'}"></option>
+			</select>
+
+			<!-- Plazo -->
+			<label>Meses</label> <input type="number" name="meses" min="6"
+				max="72" required>
+				
+				<label>Cuota inical</label> <input type="number" name="cuotaini" min="1000000"
+				max="50000000" placeholder='Deje en blanco para financiar el valor total'>
+	
+			<button type="submit">Calcular</button>
+			
+		</form>
+
+	</div>
+
+</body>
+</html>

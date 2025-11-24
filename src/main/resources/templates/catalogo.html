@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Catálogo de Motocicletas | Mototodo</title>
+  <link rel="stylesheet" th:href="@{/css/catalogo.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img th:src="@{/img/logo.png}" alt="Mototodo">
+  </div>
+  <nav>
+    <ul>
+    <li sec:authorize="hasRole('ROLE_ADMIN')"> 
+    <a th:href="@{/admin/menu}">Panel Admin</a></li>
+      <li><a th:href="@{/}">Inicio</a></li>
+      <li><a th:href="@{/financiar}">Financiar</a></li>
+      <li sec:authorize="isAuthenticated()">
+      <a href="#" onclick="document.getElementById('logoutForm').submit()">Cerrar sesión</a></li>
+
+        <li sec:authorize="!isAuthenticated()">
+            <a th:href="@{/login}">Iniciar sesión</a>
+        </li>
+    
+      
+    </ul>
+  </nav>
+  <form id="logoutForm" th:action="@{/logout}" method="post" style="display:none;">
+  <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+</form>
+</header>
+
+<section class="container-items">
+
+  <div class="item" th:each="moto : ${motos}">
+    <figure>
+      <img th:src="@{${moto.imagen_url}}" alt="${moto.nombre}">
+    </figure>
+    <div class="info-product">
+      <h2 th:text="${moto.nombre}"></h2>
+      <p class="price" th:text="'$' + ${#numbers.formatDecimal(moto.precio, 0, 'COMMA', 2, 'POINT')}"></p>
+      <p th:text="${moto.descripcioncorta}"></p>
+      <a th:href="@{'/motos/' + ${moto.id}}">
+        <button>Más información</button>
+      </a>
+    </div>
+  </div>
+
+
+  
+</section>
+<footer>
+    <div class="footer-container">
+
+        <!-- Columna izquierda -->
+        <div class="footer-column">
+            <div class="footer-logo">
+                <img th:src="@{/img/logo.png}" alt="Mototodo">
+            </div>
+
+            <h3>Síguenos en:</h3>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com" class="social-link facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>MotoTodo</span>
+                </a>
+
+                <a href="https://www.instagram.com" class="social-link instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>MotoTodo</span>
+                </a>
+
+                <a href="https://www.youtube.com" class="social-link youtube">
+                    <i class="fab fa-youtube"></i>
+                    <span>MotoTodo</span>
+                </a>
+
+                <a href="https://www.linkedin.com" class="social-link linkedin">
+                    <i class="fab fa-linkedin-in"></i>
+                    <span>MotoTodo</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="footer-column">
+            <h3>Contáctenos</h3>
+            <div class="contact-info">
+                <p>Servicio al cliente:</p>
+                <p><strong>350 588 4269</strong></p>
+                <p>PBX: <strong>01 8000 1414</strong></p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
+

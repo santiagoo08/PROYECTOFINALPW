@@ -1,0 +1,55 @@
+html,body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+       background: linear-gradient(to bottom, #b30000, #ffffff);
+       height:100%;
+}
+.comparar-container {
+    width: 60%;
+    margin: 40px auto;
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-top: 30px;
+    color: black;
+}
+
+
+ul {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0;
+    list-style: none;
+}
+
+
+ul li {
+    background: #ffffff;
+    padding: 18px 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.08);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+
+ul li:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 6px 15px rgba(0,0,0,0.15);
+}
+
+
+ul li a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+ul li a:hover {
+    color: #b30000;
+}

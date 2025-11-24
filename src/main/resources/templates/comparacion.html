@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Comparar Motos</title>
+  <link rel="stylesheet" th:href="@{/css/comparar.css}">
+</head>
+<body>
+<div class="comparar-container">
+<h2>Comparar con: <span th:text="${moto1.nombre}"></span></h2>
+
+<ul>
+    <li th:each="moto2 : ${motosDisponibles}">
+        <a th:href="@{/resultados/{id1}/{id2}(id1=${moto1.id}, id2=${moto2.id})}">
+            <span th:text="${moto2.nombre}"></span>
+        </a>
+    </li>
+</ul>
+</div>
+</body>
+</html>

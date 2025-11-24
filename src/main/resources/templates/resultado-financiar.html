@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado del Financiamiento</title>
+    <link rel="stylesheet" th:href="@{/css/resultado-financiar.css}">
+</head>
+
+<body>
+
+<h1 class="titulo">Resultado del Financiamiento</h1>
+
+<div class="contenedor">
+
+    <h2 th:text="'Moto: ' + ${motos.nombre}"></h2>
+    <h3 th:text="'Banco: ' + ${banco.nombre}"></h3>
+
+    <div class="info">
+        <p><strong>Precio de la moto:</strong> $<span	 th:text=" ${#numbers.formatDecimal(motos.precio, 0, 'COMMA', 2, 'POINT')}">></span></p>
+        <p><strong>Cuota inicial:</strong>$ <span th:text="${#numbers.formatDecimal(cuotaInicialIngresada,1,'COMMA',0,'POINT')}"></span></p>
+        <p><strong>Meses:</strong> <span th:text="${meses}"></span></p>
+        <p><strong>Tasa de interés:</strong> <span th:text="${banco.tasa}"></span>% mensual</p>
+        <hr>
+        <p><strong>Cuota mensual:</strong> $<span th:text="${#numbers.formatDecimal(cuota,1,'COMMA',0,'POINT')}"></span></p>
+        <p><strong>Total pagado:</strong> $<span th:text="${#numbers.formatDecimal(totalpagado,1,'COMMA',0,'POINT')}"></span></p>
+        <p><strong>Intereses totales:</strong> $<span th:text="${#numbers.formatDecimal(intereses,1,'COMMA',0,'POINT')}"></span></p>
+    </div>
+
+    <a class="boton" th:href="@{/financiar}">Realizar otra simulación</a>
+    <a class="boton boton2" th:href="@{/motos/catalogo}">Volver al catálogo</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(to bottom, white 0%, white 30%, #b30000 100%);
+    font-family: Arial, sans-serif;
+}
+
+/* título principal */
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 36px;
+    color: #b30000;
+}
+
+/* subtítulo */
+p {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* contenedor del menú */
+ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* caja estilo tarjeta */
+ul li {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px 30px;
+    border-radius: 12px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+ul li:hover {
+    transform: scale(1.05);
+}
+
+/* links del menú */
+ul li a {
+    text-decoration: none;
+    font-size: 20px;
+    color: #b30000;
+    font-weight: bold;
+}
+
+ul li a:hover {
+    color: #800000;
+}

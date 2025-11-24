@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Administrar Motos | Mototodo</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<h1>Listado de Motos</h1>
+<a th:href="@{/admin/motos/nuevo}" class="btn">Agregar nueva moto</a>
+<a th:href="@{/motos/catalogo}" class="btn">Volver al catalogo	</a>
+<a class="btn crear" th:href="@{/admin/menu}"> Volver al menu</a>
+<div th:if="${param.guardado}" class="alert alert-success">Moto guardada correctamente.</div>
+
+
+<div th:if="${param.deleted}" class="alert alert-success">Usuario eliminado correctamente.</div>
+
+
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Motor</th>
+      <th>Precio</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr th:each="moto : ${motos}">
+      <td th:text="${moto.id}"></td>
+      <td th:text="${moto.nombre}"></td>
+      <td th:text="${moto.motor}"></td>
+      <td th:text="'$' + ${#numbers.formatDecimal(moto.precio, 0, 'COMMA', 2, 'POINT')}"></td>
+      <td>
+        <a th:href="@{'/admin/motos/editar/' + ${moto.id}}">Editar</a> |
+        <a th:href="@{'/admin/motos/eliminar/' + ${moto.id}}"
+           onclick="return confirm('¿Seguro que deseas eliminar esta moto?')">Eliminar</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

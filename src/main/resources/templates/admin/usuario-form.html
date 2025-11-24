@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Formulario Usuario</title>
+<link rel="stylesheet" th:href="@{/css/formulariomoto.css}">
+</head>
+<body>
+
+	<h1 class="titulo">Formulario Usuario</h1>
+
+	<div th:if="${param.exito}">
+		<div class="alert alert-danger">¡Registro exitoso! Ya puedes
+			iniciar sesión con tu cuenta.</div>
+	</div>
+	
+<div th:if="${error}" class="alert alert-danger">
+    <p th:text="${error}"></p>
+</div>
+	<form th:object="${usuarioDTO}"
+		th:action="${id} != null ? @{/admin/usuarios/actualizar/{id}(id=${id})} 
+                               : @{/admin/usuarios/guardar}"
+		method="post" class="form-card">
+
+		<label>Nombre de Usuario:</label> <input type="text"
+			th:field="*{userName}" required> <label>Contraseña:</label> <input
+			type="password" th:field="*{password}"
+			th:placeholder="${id} != null ? 'Dejar en blanco para no cambiar' : ''"
+			th:attr="required=${id} == null">
+
+		<label>Rol:</label> <select th:field="*{rolId}">
+			<option th:each="r : ${roles}" th:value="${r.id}"
+				th:text="${r.rolName}"></option>
+		</select>
+
+		<button type="submit" class="btn guardar">Guardar</button>
+		<a class="btn volver" th:href="@{/admin/usuarios}">Volver</a>
+
+	</form>
+
+</body>
+</html>
+

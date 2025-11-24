@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+<meta charset="UTF-8">
+<title th:text="${moto.id} != null ? 'Editar Moto' : 'Agregar Moto'"></title>
+<link rel="stylesheet" th:href="@{/css/formulariomoto.css}">
+</head>
+<body>
+	<h1 th:text="${moto.id} != null ? 'Editar Moto' : 'Agregar Nueva Moto'"></h1>
+	<div th:if="${error}" class="alert alert-danger">
+    <p th:text="${error}"></p>
+</div>
+	<form th:action="@{/admin/motos/guardar}" method="post"
+		enctype="multipart/form-data" th:object="${moto}">
+		<input type="hidden" th:field="*{id}" /> <label>Nombre:</label> <input
+			type="text" th:field="*{nombre}" required> <label>Descripción
+			corta:</label>
+		<textarea th:field="*{descripcioncorta}" required></textarea>
+		<label>Descripción larga:</label>
+		<textarea th:field="*{descripcionlarga}" required></textarea>
+		<label>Motor:</label> <input type="text" th:field="*{motor}" required>
+		<label>Potencia:</label> <input type="text" th:field="*{potencia}"
+			required> <label>Frenos:</label> <input type="text"
+			th:field="*{frenos}" required> <label>Precio:</label> <input
+			type="number" step="0.01" th:field="*{precio}" required> <label>Imagen
+			(URL o ruta local):</label> <input type="text" th:field="*{imagen_url}"
+			placeholder="/img/moto.webp"> <input type="file"
+			name="imagen" accept="image/*">
+		<button type="submit">Guardar</button>
+	</form>
+	<a th:href="@{/admin/motos}">Volver al listado</a>
+</body>
+</html>
